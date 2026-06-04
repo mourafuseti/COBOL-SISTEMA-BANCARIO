@@ -1,0 +1,209 @@
+﻿<Window x:Class="FusetiATM.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Fuseti Banco â€” Caixa EletrÃ´nico"
+        Width="820" Height="820"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        Background="#060d1a">
+
+    <Grid>
+        <!-- ATM Machine Frame -->
+        <Border Background="#181818" CornerRadius="24" Margin="20"
+                BorderBrush="#2e2e2e" BorderThickness="2">
+            <Border.Effect>
+                <DropShadowEffect Color="Black" BlurRadius="40" ShadowDepth="10" Opacity=".8"/>
+            </Border.Effect>
+
+            <Grid Margin="24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*" MinHeight="300"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- â”€â”€ TOPO â”€â”€ -->
+                <Grid Grid.Row="0" Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="fuseti" FontSize="26" FontWeight="Black"
+                                   Foreground="#EC7000" VerticalAlignment="Center"/>
+                        <TextBlock Text="banco" FontSize="13" FontWeight="Normal"
+                                   Foreground="#999" VerticalAlignment="Bottom"
+                                   Margin="5,0,0,3"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock x:Name="TxtClock" Foreground="#555" FontSize="12"
+                                   FontFamily="Consolas" VerticalAlignment="Center"/>
+                        <Ellipse Width="10" Height="10" Fill="#00e676">
+                            <Ellipse.Effect>
+                                <DropShadowEffect Color="#00e676" BlurRadius="8" ShadowDepth="0"/>
+                            </Ellipse.Effect>
+                        </Ellipse>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Separador topo -->
+                <Rectangle Grid.Row="0" Height="1" Fill="#252525"
+                           VerticalAlignment="Bottom" Margin="0,0,0,-8"/>
+
+                <!-- â”€â”€ SLOT CARTÃƒO â”€â”€ -->
+                <StackPanel Grid.Row="1" HorizontalAlignment="Center"
+                            Margin="0,8,0,12">
+                    <TextBlock Text="INSERIR CARTÃƒO" HorizontalAlignment="Center"
+                               Foreground="#383838" FontSize="9" FontWeight="Bold"/>
+                    <Rectangle Width="110" Height="7" RadiusX="3" RadiusY="3"
+                               Fill="#0e0e0e" Stroke="#2e2e2e" StrokeThickness="1"/>
+                </StackPanel>
+
+                <!-- â”€â”€ CORPO: Tela + Teclado â”€â”€ -->
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="200"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- TELA -->
+                    <Border Grid.Column="0" Background="#070707" CornerRadius="12"
+                            BorderBrush="#EC7000" BorderThickness="2.5" Margin="0,0,14,0">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#EC7000" BlurRadius="20"
+                                             ShadowDepth="0" Opacity=".1"/>
+                        </Border.Effect>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <!-- Header da tela -->
+                            <Border Grid.Row="0" CornerRadius="10,10,0,0">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#c95f00" Offset="0"/>
+                                        <GradientStop Color="#EC7000" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <Grid Margin="14,8">
+                                    <TextBlock x:Name="TxtScreenTitle"
+                                               Text="BEM-VINDO"
+                                               Foreground="White" FontWeight="ExtraBold"
+                                               FontSize="12"/>
+                                    <TextBlock x:Name="TxtDate"
+                                               HorizontalAlignment="Right"
+                                               Foreground="White" FontSize="11" Opacity=".85"/>
+                                </Grid>
+                            </Border>
+                            <!-- ConteÃºdo da tela -->
+                            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden">
+                                <StackPanel x:Name="ScreenContent"
+                                            Margin="18,20" MinHeight="290"/>
+                            </ScrollViewer>
+                        </Grid>
+                    </Border>
+
+                    <!-- TECLADO FIXO -->
+                    <StackPanel Grid.Column="1">
+                        <TextBlock Text="TECLADO" HorizontalAlignment="Center"
+                                   Foreground="#333" FontSize="9" FontWeight="Bold" Margin="0,0,0,8"/>
+
+                        <!-- Grade numÃ©rica (sempre visÃ­vel) -->
+                        <UniformGrid x:Name="NumPad" Columns="3" Rows="4">
+                            <Button Content="1" Style="{StaticResource KeyStyle}"
+                                    Height="44" Margin="2" Click="Key_Click" Tag="1"/>
+                            <Button Content="2" Style="{StaticResource KeyStyle}"
+                                    Height="44" Margin="2" Click="Key_Click" Tag="2"/>
+                            <Button Content="3" Style="{StaticResource KeyStyle}"
+                                    Height="44" Margin="2" Click="Key_Click" Tag="3"/>
+                            <Button Content="4" Style="{StaticResource KeyStyle}"
+                                    Height="44" Margin="2" Click="Key_Click" Tag="4"/>
+                            <Button Content="5" Style="{StaticResource KeyStyle}"
+                                    Height="44" Margin="2" Click="Key_Click" Tag="5"/>
+                            <Button Content="6" Style="{StaticResource KeyStyle}"
+                                    Height="44" Margin="2" Click="Key_Click" Tag="6"/>
+                            <Button Content="7" Style="{StaticResource KeyStyle}"
+                                    Height="44" Margin="2" Click="Key_Click" Tag="7"/>
+                            <Button Content="8" Style="{StaticResource KeyStyle}"
+                                    Height="44" Margin="2" Click="Key_Click" Tag="8"/>
+                            <Button Content="9" Style="{StaticResource KeyStyle}"
+                                    Height="44" Margin="2" Click="Key_Click" Tag="9"/>
+                            <Button Content="0" Style="{StaticResource KeyStyle}"
+                                    Height="44" Margin="2" Click="Key_Click" Tag="0"/>
+                            <Button Content="00" Style="{StaticResource KeyStyle}"
+                                    Height="44" Margin="2" Click="Key_Click" Tag="00"/>
+                            <Button Content="âŒ«" Foreground="#ff6666"
+                                    Height="44" Margin="2" Click="Key_Click" Tag="DEL">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource KeyStyle}">
+                                        <Setter Property="Background" Value="#2e1515"/>
+                                        <Setter Property="BorderBrush" Value="#3e2020"/>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </UniformGrid>
+
+                        <!-- Separador -->
+                        <Rectangle Height="1" Fill="#222" Margin="4,8"/>
+
+                        <!-- BotÃµes de aÃ§Ã£o (mudam por estado) -->
+                        <StackPanel x:Name="ActionArea"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- SLOT RECIBO -->
+                <StackPanel Grid.Row="3" HorizontalAlignment="Center"
+                            Margin="0,14,0,4">
+                    <TextBlock Text="COMPROVANTE" HorizontalAlignment="Center"
+                               Foreground="#333" FontSize="9" FontWeight="Bold"/>
+                    <Rectangle Width="190" Height="7" RadiusX="3" RadiusY="3"
+                               Fill="#0e0e0e" Stroke="#2e2e2e" StrokeThickness="1"/>
+                </StackPanel>
+
+
+
+                <!-- placeholder para manter o spacing do slot cedulas -->
+                <StackPanel Grid.Row="5"/>
+
+                <!-- SLOT CEDULAS -->
+                <StackPanel Grid.Row="6" HorizontalAlignment="Center"
+                            Margin="0,4,0,0">
+                    <TextBlock Text="SAIDA DE CEDULAS" HorizontalAlignment="Center"
+                               Foreground="#333" FontSize="9" FontWeight="Bold"/>
+                    <Rectangle Width="180" Height="8" RadiusX="3" RadiusY="3"
+                               Fill="#0e0e0e" Stroke="#2e2e2e" StrokeThickness="1"/>
+                </StackPanel>
+
+            </Grid>
+        </Border>
+        <!-- CEDULAS OVERLAY: aparece sobre o slot de cedulas -->
+        <Canvas x:Name="CedulasCanvas"
+                HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                Margin="0,0,0,28"
+                Width="220" Height="100"
+                Panel.ZIndex="98"
+                ClipToBounds="False"/>
+
+        <!-- RECIBO OVERLAY: flutua sobre o ATM, nao afeta layout -->
+        <Border x:Name="ReciboBorder"
+                HorizontalAlignment="Center" VerticalAlignment="Bottom"
+                Margin="0,0,0,68"
+                Height="0" Width="220" ClipToBounds="True"
+                Panel.ZIndex="99">
+            <Border Background="#fafaf5" BorderBrush="#d8d8d0"
+                    BorderThickness="1,0,1,1" CornerRadius="0,0,6,6"
+                    Padding="14,12">
+                <Border.Effect>
+                    <DropShadowEffect Color="Black" BlurRadius="14"
+                                     ShadowDepth="5" Opacity=".5"/>
+                </Border.Effect>
+                <StackPanel x:Name="ReciboContent"/>
+            </Border>
+        </Border>
+    </Grid>
+</Window>

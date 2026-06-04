@@ -1,0 +1,9 @@
+bin/
+obj/
+*.user
+.vs/
+cobol/*.exe
+cobol/debug*
+cobol/teste*
+cobol/twrite*
+dados/cobol_error.log
